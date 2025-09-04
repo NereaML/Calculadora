@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type= "text/css" href="./calculadora.css" >
+
+    <script>
+
+        let num = '';
+        let display;
+        let operadorActual = "";
+        let num1 = "";
+        let num2 ="";
+
+    window.onload = function(){
+        
+        let digitoUno = document.getElementsByClassName("numero");
+        for(let i = 0; i < digitoUno.length; i++){
+            digitoUno[i].onclick = numeros;
+        }
+
+        let operador = document.getElementsByClassName("operador");
+        for(let i = 0; i < operador.length; i++){
+            operador[i].onclick = operadores;
+        }
+
+        let digitoDos = document.getElementsByClassName("numero");
+        for(let i = 0; i < digitoDos.length; i++){
+            digitoDos[i].onclick = numeros;
+        }
+
+        display = document.getElementById('pantalla');
+
+
+        document.getElementById("btnIgual").onclick = resultado;
+      
+    }
+
+
+    function numeros(ev){
+        num1 += ev.currentTarget.textContent;
+        display.value = num1;
+    }
+
+    function operadores(ev){   
+        num1 += ev.currentTarget.textContent;
+        display.value = num1;   
+    }
+
+    function resultado(){
+        resul1 = num1 + operadorActual;
+        let resultadoCalculado = eval(num1);
+        display.value = resultadoCalculado;
+        num = resultadoCalculado;
+        operadorActual = "";       
+    }
+       
+
+    </script>
+
+
+</head>
+
+<body>
+
+
+
+   <div id="calculadora">
+    <input type ="text" id="pantalla" disabled>
+
+
+        <div id="botones">
+
+            <button class="numero">7</button>
+            <button class="numero">8</button>
+            <button class="numero">9</button>
+            <button class="operador">+</button>    
+            <button class="numero">4</button>
+            <button class="numero">5</button>
+            <button class="numero">6</button>
+            <button class="operador">-</button>
+            <button class="numero">1</button>
+            <button class="numero">2</button>
+            <button class="numero">3</button>
+            <button class="operador">*</button>
+            <button class="operador">,</button>
+            <button class="numero">0</button>
+            <button class="operador">c</button>
+            <button class="operador">/</button>
+            <button id="btnIgual">=</button>
+
+        </div>
+
+   
+   </div>
+    
+</body>
+</html>
